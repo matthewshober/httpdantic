@@ -2,7 +2,7 @@ import logging
 import re
 from typing import Annotated
 
-import httpcore
+import httpcore2
 import pytest
 from pydantic import BaseModel
 
@@ -66,7 +66,7 @@ async def test_each_exchange_is_logged_without_its_query(caplog: pytest.LogCaptu
 
 def test_failures_and_retried_attempts_are_logged(caplog: pytest.LogCaptureFixture) -> None:
     caplog.set_level(logging.INFO, logger="httpdantic")
-    failures = iter([httpcore.ConnectError("refused")])
+    failures = iter([httpcore2.ConnectError("refused")])
 
     def flaky(request: PreparedRequest) -> Response:
         for failure in failures:

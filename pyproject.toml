@@ -17,7 +17,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "httpcore[asyncio]>=1.0.9",
+    "httpcore2[asyncio]>=2.18.4",
     "pydantic>=2.14.4",
     "typing-extensions>=4.16.0",
 ]

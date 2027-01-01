@@ -59,7 +59,7 @@ finally:
     pool.close()
 ```
 
-`ConnectionPool` and `AsyncConnectionPool` are httpcore's, re-exported. Their options, such as connection limits, TLS, proxies and HTTP/2, are listed in [Coming from httpx](compatibility.md).
+`ConnectionPool` and `AsyncConnectionPool` are httpcore2's, re-exported. Their options, such as connection limits, TLS, proxies and HTTP/2, are listed in [Coming from httpx](compatibility.md).
 
 ## Inspecting a request
 

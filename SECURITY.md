@@ -10,4 +10,4 @@ Please report vulnerabilities privately through GitHub's [private vulnerability 
 
 Include what an attacker can do, the affected versions, and the smallest example that reproduces it. You'll get a reply within a week, and we'll agree on when to publish once a fix is released.
 
-Problems in httpcore, h11, h2 or Pydantic belong with those projects, unless httpdantic uses them in a way that makes them exploitable.
+Problems in httpcore2, h11, h2, truststore or Pydantic belong with those projects, unless httpdantic uses them in a way that makes them exploitable.

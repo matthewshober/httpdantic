@@ -7,7 +7,7 @@ from collections.abc import Callable
 from dataclasses import replace
 from urllib.parse import urlsplit
 
-import httpcore
+import httpcore2
 import pytest
 from conftest import Site
 
@@ -60,7 +60,7 @@ def client(handler: Callable[[PreparedRequest], Response], auth: Auth | None = N
 
 @pytest.mark.parametrize(
     ("failure", "raised"),
-    [(httpcore.ReadTimeout("slow"), ReadTimeout), (OSError("connection reset while reading"), OSError)],
+    [(httpcore2.ReadTimeout("slow"), ReadTimeout), (OSError("connection reset while reading"), OSError)],
     ids=["timeout", "unexpected error"],
 )
 @pytest.mark.anyio
