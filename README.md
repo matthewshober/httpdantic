@@ -1,5 +1,10 @@
 # httpdantic
 
+[![CI](https://img.shields.io/github/actions/workflow/status/matthewshober/httpdantic/ci.yml?branch=main&logo=github&label=CI)](https://github.com/matthewshober/httpdantic/actions?query=event%3Apush+branch%3Amain+workflow%3ACI)
+[![PyPI](https://img.shields.io/pypi/v/httpdantic.svg)](https://pypi.org/project/httpdantic/)
+[![Python versions](https://img.shields.io/pypi/pyversions/httpdantic.svg)](https://pypi.org/project/httpdantic/)
+[![License](https://img.shields.io/github/license/matthewshober/httpdantic.svg)](https://github.com/matthewshober/httpdantic/blob/main/LICENSE)
+
 Typed API clients from [Pydantic](https://docs.pydantic.dev/) models. Write each endpoint once, and call it from sync or async code.
 
 Describe each endpoint as a request model, list them on a client, and call them as methods. The same request classes and the same client work with a sync or an async connection pool. Your type checker knows every parameter and return type, and responses are validated into your models.
