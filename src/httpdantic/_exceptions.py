@@ -21,7 +21,7 @@ from collections.abc import Collection, Generator, Sequence
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any, ClassVar, TypeAlias
 
-import httpcore
+import httpcore2
 
 from ._models import PreparedRequest, Response, redacted_url
 
@@ -120,27 +120,27 @@ class TooManyRedirects(RequestError):
 
 
 TRANSPORT_ERRORS: dict[type[Exception], type[TransportError]] = {
-    httpcore.ConnectTimeout: ConnectTimeout,
-    httpcore.ReadTimeout: ReadTimeout,
-    httpcore.WriteTimeout: WriteTimeout,
-    httpcore.PoolTimeout: PoolTimeout,
-    httpcore.TimeoutException: TimeoutException,
-    httpcore.ConnectError: ConnectError,
-    httpcore.ReadError: ReadError,
-    httpcore.WriteError: WriteError,
-    httpcore.NetworkError: NetworkError,
-    httpcore.LocalProtocolError: LocalProtocolError,
-    httpcore.RemoteProtocolError: RemoteProtocolError,
-    httpcore.ProtocolError: ProtocolError,
-    httpcore.ProxyError: ProxyError,
-    httpcore.UnsupportedProtocol: UnsupportedProtocol,
+    httpcore2.ConnectTimeout: ConnectTimeout,
+    httpcore2.ReadTimeout: ReadTimeout,
+    httpcore2.WriteTimeout: WriteTimeout,
+    httpcore2.PoolTimeout: PoolTimeout,
+    httpcore2.TimeoutException: TimeoutException,
+    httpcore2.ConnectError: ConnectError,
+    httpcore2.ReadError: ReadError,
+    httpcore2.WriteError: WriteError,
+    httpcore2.NetworkError: NetworkError,
+    httpcore2.LocalProtocolError: LocalProtocolError,
+    httpcore2.RemoteProtocolError: RemoteProtocolError,
+    httpcore2.ProtocolError: ProtocolError,
+    httpcore2.ProxyError: ProxyError,
+    httpcore2.UnsupportedProtocol: UnsupportedProtocol,
 }
-"""httpcore's exceptions and the httpdantic exceptions they become, subclasses before their bases."""
+"""httpcore2's exceptions and the httpdantic exceptions they become, subclasses before their bases."""
 
 
 @contextmanager
 def transport_errors(request: PreparedRequest) -> Generator[None, None, None]:
-    """Raises httpcore's exceptions as httpdantic's, chained to the original, while `request` is sent."""
+    """Raises httpcore2's exceptions as httpdantic's, chained to the original, while `request` is sent."""
     try:
         yield
     except Exception as error:

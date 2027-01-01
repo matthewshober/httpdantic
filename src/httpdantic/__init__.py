@@ -5,7 +5,7 @@ Typed API clients from Pydantic models. The core API is here; auth, retries and 
 
 from importlib.metadata import version as _version
 
-from httpcore import AsyncConnectionPool, ConnectionPool
+from httpcore2 import AsyncConnectionPool, ConnectionPool
 
 from ._api_client import (
     ApiClient,

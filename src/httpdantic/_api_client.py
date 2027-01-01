@@ -15,8 +15,8 @@ from dataclasses import replace
 from typing import Any, Generic, NamedTuple, Self, TypeAlias, cast, overload
 from urllib.parse import urlsplit
 
-import httpcore
-from httpcore import AsyncConnectionPool, ConnectionPool
+import httpcore2
+from httpcore2 import AsyncConnectionPool, ConnectionPool
 from typing_extensions import ParamSpec, TypeVar
 
 from ._auth import Auth, AuthFlow, AuthSetting
@@ -906,10 +906,10 @@ class _Opened:
 
     def __init__(self) -> None:
         self.stack = ExitStack()
-        self.raw: httpcore.Response | None = None
+        self.raw: httpcore2.Response | None = None
         self.request: PreparedRequest | None = None
 
-    def open(self, pool: ConnectionPool, request: PreparedRequest) -> httpcore.Response:
+    def open(self, pool: ConnectionPool, request: PreparedRequest) -> httpcore2.Response:
         self.request = request
         return self.stack.enter_context(pool.stream(**_request_arguments(request)))
 
@@ -930,11 +930,11 @@ class _AsyncOpened:
 
     def __init__(self) -> None:
         self.stack = AsyncExitStack()
-        self.raw: httpcore.Response | None = None
+        self.raw: httpcore2.Response | None = None
         self.request: PreparedRequest | None = None
         self._closing: asyncio.Future[None] | None = None
 
-    async def open(self, pool: AsyncConnectionPool, request: PreparedRequest) -> httpcore.Response:
+    async def open(self, pool: AsyncConnectionPool, request: PreparedRequest) -> httpcore2.Response:
         self.request = request
         return await self.stack.enter_async_context(pool.stream(**_request_arguments(request)))
 
@@ -960,7 +960,7 @@ class _AsyncOpened:
 
 
 def _request_arguments(request: PreparedRequest) -> dict[str, Any]:
-    """httpcore's `request` arguments for `request`, whose timeout `_exchange` has resolved."""
+    """httpcore2's `request` arguments for `request`, whose timeout `_exchange` has resolved."""
     phases = request.timeout if isinstance(request.timeout, Timeout) else Timeout(None)
     return {
         "method": request.method,
@@ -971,14 +971,14 @@ def _request_arguments(request: PreparedRequest) -> dict[str, Any]:
     }
 
 
-def _httpcore_url(url: str) -> httpcore.URL:
+def _httpcore_url(url: str) -> httpcore2.URL:
     """
-    `url` as httpcore's parts. httpcore parses a string with `urlparse`, which drops the last path segment's
+    `url` as httpcore2's parts. httpcore2 parses a string with `urlparse`, which drops the last path segment's
     `;parameters`, so the target is taken from `urlsplit`, without the fragment, which is never sent.
     """
     parts = urlsplit(url)
     target = (parts.path or "/") + (f"?{parts.query}" if parts.query else "")
-    return httpcore.URL(scheme=parts.scheme, host=parts.hostname or "", port=parts.port, target=target)
+    return httpcore2.URL(scheme=parts.scheme, host=parts.hostname or "", port=parts.port, target=target)
 
 
 def _same_target(request: PreparedRequest, other: PreparedRequest) -> bool:

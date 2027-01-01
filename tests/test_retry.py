@@ -4,7 +4,7 @@ import time
 from collections.abc import Callable
 from typing import Any
 
-import httpcore
+import httpcore2
 import pytest
 
 from httpdantic import (
@@ -158,7 +158,7 @@ def test_failed_attempt_closes_its_auth_flow_before_retrying(base_url: str) -> N
         def request(self, *args: Any, **kwargs: Any) -> Any:
             if not self.failed:
                 self.failed = True
-                raise httpcore.ReadError("dropped")
+                raise httpcore2.ReadError("dropped")
             return super().request(*args, **kwargs)
 
     class LockingAuth(Auth):

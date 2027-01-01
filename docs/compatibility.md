@@ -1,6 +1,6 @@
 # Coming from httpx
 
-httpdantic sends requests over [httpcore](https://www.encode.io/httpcore/), the transport under httpx, so connections, pooling, TLS and HTTP/2 work the same way, though a few defaults differ, as listed below. What changes is how you describe a request: instead of calling `client.get(url, params=...)` and parsing the response, you declare each endpoint once as a request model and call it as a typed method. This page maps httpx's concepts to httpdantic's and lists what httpdantic doesn't do yet.
+httpdantic sends requests over [httpcore2](https://github.com/pydantic/httpx2/tree/main/src/httpcore2), the transport under [httpx2](https://github.com/pydantic/httpx2), Pydantic's continuation of httpx, so connections, pooling, TLS and HTTP/2 work the same way, though a few defaults differ, as listed below. What changes is how you describe a request: instead of calling `client.get(url, params=...)` and parsing the response, you declare each endpoint once as a request model and call it as a typed method. This page maps httpx's concepts to httpdantic's and lists what httpdantic doesn't do yet. httpx2 has the same API as httpx, so the page applies to it too.
 
 With httpx:
 
@@ -42,8 +42,8 @@ For a body too large to hold in memory, `shop.get_product.stream(id=1)` or `shop
 | `httpx.Timeout(10, connect=5)` | `Timeout(10, connect=5)`, with the same four phases and the same 5 second default ([Timeouts](timeouts-and-retries.md)) |
 | `httpx.Limits(max_connections=..., max_keepalive_connections=..., keepalive_expiry=...)` | The same arguments on `ConnectionPool(...)` |
 | `verify=` and `cert=` | `ConnectionPool(ssl_context=...)` with an `ssl.SSLContext` |
-| `proxy=` | `ConnectionPool(proxy=httpcore.Proxy(...))` |
-| `http2=True` | `ConnectionPool(http2=True)`, with `httpcore[http2]` installed |
+| `proxy=` | `ConnectionPool(proxy=httpcore2.Proxy(...))` |
+| `http2=True` | `ConnectionPool(http2=True)`, with `httpcore2[http2]` installed |
 | `follow_redirects=True` and `max_redirects=` | The same, with redirects off by default as in httpx, and `follow_redirects` also settable per request class and per call ([Redirects](redirects-and-compression.md)) |
 | `response.history` | Not kept: the response is the last one in the chain, and each request in it is [logged](errors.md#logging) |
 | `Accept-Encoding` sent and `gzip`, `deflate`, `br` and `zstd` bodies decoded | The same, with `br` from the `brotli` extra and `zstd` from the standard library on Python 3.14+. A body with an encoding httpdantic doesn't know is left as it arrived, where httpx skips that encoding and decodes the rest ([Compression](redirects-and-compression.md#compression)) |
@@ -71,7 +71,7 @@ There are no `event_hooks`. Every request logs one line on the `httpdantic` logg
 
 - **File uploads**: there are no multipart bodies.
 - **Cookies**: there is no cookie jar. `Set-Cookie` headers are in `response.headers`.
-- **Environment configuration**: `HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY` and `.netrc` are ignored. httpcore's default TLS context trusts certifi's certificates and the system's default store, which OpenSSL may locate through `SSL_CERT_FILE`; pass your own `ssl_context` to control it.
+- **Environment configuration**: `HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY` and `.netrc` are ignored. TLS is the exception: httpcore2's default context trusts the operating system's certificates, or the file or directory named by `SSL_CERT_FILE` or `SSL_CERT_DIR` when set, as httpx2's does. Pass your own `ssl_context` to control it.
 - **URL and query objects**: URLs are strings, and there is no `httpx.URL` or `httpx.QueryParams`.
 
 By design, there is no module-level `httpx.get(...)`: every request is a request model sent by a client.

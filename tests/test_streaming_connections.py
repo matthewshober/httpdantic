@@ -2,7 +2,7 @@ import asyncio
 import logging
 from collections.abc import AsyncIterator, Callable, Iterator
 
-import httpcore
+import httpcore2
 import pytest
 from conftest import CLIENT_CREDENTIALS, download
 from pydantic import BaseModel
@@ -195,25 +195,25 @@ class FailingClose:
         yield b"body"
 
     def close(self) -> None:
-        raise httpcore.ReadError("connection reset while closing")
+        raise httpcore2.ReadError("connection reset while closing")
 
     async def __aiter__(self) -> AsyncIterator[bytes]:
         yield b"body"
 
     async def aclose(self) -> None:
-        raise httpcore.ReadError("connection reset while closing")
+        raise httpcore2.ReadError("connection reset while closing")
 
 
-class FailingClosePool(httpcore.ConnectionPool):
+class FailingClosePool(httpcore2.ConnectionPool):
     @override
-    def handle_request(self, request: httpcore.Request) -> httpcore.Response:
-        return httpcore.Response(200, content=FailingClose())
+    def handle_request(self, request: httpcore2.Request) -> httpcore2.Response:
+        return httpcore2.Response(200, content=FailingClose())
 
 
-class AsyncFailingClosePool(httpcore.AsyncConnectionPool):
+class AsyncFailingClosePool(httpcore2.AsyncConnectionPool):
     @override
-    async def handle_async_request(self, request: httpcore.Request) -> httpcore.Response:
-        return httpcore.Response(200, content=FailingClose())
+    async def handle_async_request(self, request: httpcore2.Request) -> httpcore2.Response:
+        return httpcore2.Response(200, content=FailingClose())
 
 
 @pytest.mark.anyio
@@ -249,14 +249,14 @@ class SlowClose:
         self.closed = True
 
 
-class SlowClosePool(httpcore.AsyncConnectionPool):
+class SlowClosePool(httpcore2.AsyncConnectionPool):
     def __init__(self, body: SlowClose) -> None:
         super().__init__()
         self.body = body
 
     @override
-    async def handle_async_request(self, request: httpcore.Request) -> httpcore.Response:
-        return httpcore.Response(200, content=self.body)
+    async def handle_async_request(self, request: httpcore2.Request) -> httpcore2.Response:
+        return httpcore2.Response(200, content=self.body)
 
 
 @pytest.mark.anyio

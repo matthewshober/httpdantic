@@ -28,7 +28,7 @@ def test_exported_names_report_their_public_module() -> None:
             value = getattr(module, name)
             if callable(value) and value.__module__.startswith("httpdantic"):
                 assert value.__module__ == module.__name__, f"{module.__name__}.{name}"
-    assert httpdantic.ConnectionPool.__module__ == "httpcore"
+    assert httpdantic.ConnectionPool.__module__ == "httpcore2"
 
 
 def test_exported_annotations_resolve_at_runtime() -> None:

@@ -2,7 +2,7 @@ import json
 import pickle
 from typing import Any
 
-import httpcore
+import httpcore2
 import pytest
 from typing_extensions import override
 
@@ -196,7 +196,7 @@ def test_transport_failures_raise_httpdantic_errors(pool: ConnectionPool) -> Non
         ApiClient(pool, base_url="http://127.0.0.1:9").send(GetStatus(key="unreachable", status=200))
     error = raised.value
     assert isinstance(error, NetworkError | TransportError | RequestError | HTTPError)
-    assert isinstance(error.__cause__, httpcore.ConnectError)
+    assert isinstance(error.__cause__, httpcore2.ConnectError)
     assert error.request.url.startswith("http://127.0.0.1:9/flaky/unreachable")
     copy = pickle.loads(pickle.dumps(error))
     assert (type(copy), str(copy), copy.request) == (ConnectError, str(error), error.request)

@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any, Literal, TypeAlias, Union, cast, get_args, get_origin, is_typeddict
 from uuid import UUID
 
-from httpcore import ConnectionPool
+from httpcore2 import ConnectionPool
 from pydantic import BaseModel, TypeAdapter, ValidationError
 from pydantic.fields import FieldInfo
 

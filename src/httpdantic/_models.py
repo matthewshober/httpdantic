@@ -50,7 +50,7 @@ class Timeout:
             object.__setattr__(self, name, seconds if isinstance(value, Default) else value)
 
     def extension(self) -> dict[str, float | None]:
-        """The phases as httpcore's `timeout` request extension."""
+        """The phases as httpcore2's `timeout` request extension."""
         return {"connect": self.connect, "read": self.read, "write": self.write, "pool": self.pool}
 
 

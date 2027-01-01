@@ -1,6 +1,6 @@
 import json
 
-import httpcore
+import httpcore2
 import pytest
 from pydantic import BaseModel
 
@@ -82,7 +82,7 @@ def test_handler_failures_are_transport_errors() -> None:
     def flaky(request: PreparedRequest) -> Response:
         attempts.append(request.url)
         if len(attempts) == 1:
-            raise httpcore.ReadTimeout("slow")
+            raise httpcore2.ReadTimeout("slow")
         if len(attempts) == 2:
             raise ConnectError("refused", request)
         return product(request)

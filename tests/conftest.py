@@ -15,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
-import httpcore
+import httpcore2
 import pytest
 from hypothesis import settings
 from typing_extensions import override
@@ -93,7 +93,7 @@ def download(size: int) -> bytes:
     return random.Random(size).randbytes(size)
 
 
-class ChunkedPool(httpcore.ConnectionPool):
+class ChunkedPool(httpcore2.ConnectionPool):
     """Answers every request with `chunks` as the body, one read each, and `headers`."""
 
     def __init__(self, chunks: list[bytes], headers: dict[str, str] | None = None) -> None:
@@ -102,8 +102,8 @@ class ChunkedPool(httpcore.ConnectionPool):
         self.headers = headers or {}
 
     @override
-    def handle_request(self, request: httpcore.Request) -> httpcore.Response:
-        return httpcore.Response(200, headers=list(self.headers.items()), content=iter(self.chunks))
+    def handle_request(self, request: httpcore2.Request) -> httpcore2.Response:
+        return httpcore2.Response(200, headers=list(self.headers.items()), content=iter(self.chunks))
 
 
 def split_at(body: bytes, cuts: list[int]) -> list[bytes]:
