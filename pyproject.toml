@@ -1,0 +1,155 @@
+[project]
+name = "httpdantic"
+version = "0.1.0"
+description = "Typed HTTP client that validates responses into Pydantic models"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Pydantic :: 2",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Typing :: Typed",
+]
+dependencies = [
+    "httpcore[asyncio]>=1.0.9",
+    "pydantic>=2.14.4",
+    "typing-extensions>=4.16.0",
+]
+
+[project.urls]
+Repository = "https://github.com/matthewshober/httpdantic"
+Documentation = "https://github.com/matthewshober/httpdantic/tree/main/docs"
+Issues = "https://github.com/matthewshober/httpdantic/issues"
+
+[project.optional-dependencies]
+brotli = ["brotli>=1.2.0"]
+cli = [
+    "rich>=15.0.0",
+    "typer>=0.29.5",
+]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+# Older uv can't unpack the uv_build 0.14 backend and fails with an unclear error; this gives a clear one.
+required-version = ">=0.14"
+default-groups = ["dev"]
+python-preference = "only-managed"
+
+[dependency-groups]
+dev = [
+    "anyio>=4.16.0",
+    "httpdantic[brotli,cli]",
+    "hypothesis>=6.179.0",
+    "mypy>=2.5.0",
+    "prek>=0.6.1",
+    "pyright[nodejs]>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 129
+
+[tool.ruff.lint]
+select = [
+    "E4",      # Includes E402: imports at the top of the file
+    "E7",
+    "E9",
+    "F",
+    "I",       # Sorted imports
+    "PLC0415", # Imports at module level
+    "TC004",   # Type-checking-only imports used at runtime, such as in annotations, which run on import before Python 3.14
+    "TID251",  # Banned APIs: the private httpdantic modules below
+    # Bugs and error handling
+    "B006", "B012", "B018", "B021", "B023", "B025", "B039", "B904", "B905", "PLE",
+    # Async and tasks
+    "ASYNC100", "ASYNC2", "RUF006", "SIM115",
+    # Logging, datetimes and swallowed exceptions
+    "G", "LOG", "DTZ", "S110", "S112", "S306", "S323",
+    # Typing
+    "TC010", "PYI016", "PYI062", "RUF068",
+    # Suppression comments and project metadata
+    "PGH003", "PGH004", "RUF100", "RUF102", "RUF200",
+    # Pytest
+    "PT011", "PT012", "PT014", "PT017", "RUF043",
+    # Docstring sections, when a docstring has them; tests/test_public_api.py checks that the public API has docstrings
+    "D405", "D411", "D414", "D416", "D417", "D418", "D419",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+# Tests use the package the way customers do, through `httpdantic` and its public submodules.
+"httpdantic._api_client".msg = "Import from `httpdantic` or a public submodule (`httpdantic.auth`, `.retry`, `.concurrent`, `.cli`, `.testing`); private modules are not public API."
+"httpdantic._cli".msg = "Import from `httpdantic` or a public submodule (`httpdantic.auth`, `.retry`, `.concurrent`, `.cli`, `.testing`); private modules are not public API."
+"httpdantic._concurrent".msg = "Import from `httpdantic` or a public submodule (`httpdantic.auth`, `.retry`, `.concurrent`, `.cli`, `.testing`); private modules are not public API."
+"httpdantic._auth".msg = "Import from `httpdantic` or a public submodule (`httpdantic.auth`, `.retry`, `.concurrent`, `.cli`, `.testing`); private modules are not public API."
+"httpdantic._exceptions".msg = "Import from `httpdantic` or a public submodule (`httpdantic.auth`, `.retry`, `.concurrent`, `.cli`, `.testing`); private modules are not public API."
+"httpdantic._models".msg = "Import from `httpdantic` or a public submodule (`httpdantic.auth`, `.retry`, `.concurrent`, `.cli`, `.testing`); private modules are not public API."
+"httpdantic._params".msg = "Import from `httpdantic` or a public submodule (`httpdantic.auth`, `.retry`, `.concurrent`, `.cli`, `.testing`); private modules are not public API."
+"httpdantic._request".msg = "Import from `httpdantic` or a public submodule (`httpdantic.auth`, `.retry`, `.concurrent`, `.cli`, `.testing`); private modules are not public API."
+"httpdantic._retry".msg = "Import from `httpdantic` or a public submodule (`httpdantic.auth`, `.retry`, `.concurrent`, `.cli`, `.testing`); private modules are not public API."
+"httpdantic._testing".msg = "Import from `httpdantic` or a public submodule (`httpdantic.auth`, `.retry`, `.concurrent`, `.cli`, `.testing`); private modules are not public API."
+"httpdantic._decoding".msg = "Import from `httpdantic` or a public submodule (`httpdantic.auth`, `.retry`, `.concurrent`, `.cli`, `.testing`); private modules are not public API."
+"httpdantic._public".msg = "Import from `httpdantic` or a public submodule (`httpdantic.auth`, `.retry`, `.concurrent`, `.cli`, `.testing`); private modules are not public API."
+"httpdantic._redirects".msg = "Import from `httpdantic` or a public submodule (`httpdantic.auth`, `.retry`, `.concurrent`, `.cli`, `.testing`); private modules are not public API."
+"httpdantic._streaming".msg = "Import from `httpdantic` or a public submodule (`httpdantic.auth`, `.retry`, `.concurrent`, `.cli`, `.testing`); private modules are not public API."
+
+[tool.ruff.lint.per-file-ignores]
+# The package itself is assembled from its private modules.
+"src/httpdantic/**" = ["TID251"]
+"tests/**" = ["D", "ASYNC240"]
+"examples/**" = ["D"]
+
+[tool.ty.environment]
+# The oldest supported Python, so the checkers flag newer standard-library APIs. CI also checks each newer version.
+python-version = "3.11"
+
+[tool.ty.analysis]
+# Each checker honors only its own ignore syntax, so a negative case in tests/typing names the rule for every checker and an
+# ignore that stops matching is reported by the checker it belongs to.
+respect-type-ignore-comments = false
+
+[tool.ty.rules]
+unused-ignore-comment = "error"
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+files = ["src", "tests", "examples"]
+enable_error_code = ["unused-awaitable"]
+
+[tool.pyright]
+include = ["src", "tests", "examples"]
+pythonVersion = "3.11"
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "strict"
+enableTypeIgnoreComments = false
+reportUnnecessaryTypeIgnoreComment = "error"
+
+[tool.mutmut]
+source_paths = ["src/httpdantic/"]
+pytest_add_cli_args_test_selection = ["tests/"]
+also_copy = ["examples/"]
+# The docs test only type-checks the docs, which a mutant can't change, and the public API test checks module
+# namespaces, which mutmut adds its own names to.
+pytest_add_cli_args = ["--ignore=tests/test_docs.py", "--ignore=tests/test_public_api.py"]

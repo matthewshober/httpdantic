@@ -1,0 +1,9 @@
+.DS_Store
+.venv/
+__pycache__/
+dist/
+mutants/
+
+# Local scratch space and personal Claude Code settings
+.scratch/
+.claude/settings.local.json
