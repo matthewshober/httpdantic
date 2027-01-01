@@ -1,0 +1,43 @@
+repos:
+  - repo: local
+    hooks:
+      - id: uv-lock
+        name: uv lock --check
+        entry: uv lock --check
+        language: system
+        files: ^(uv\.lock|(.*/)?pyproject\.toml)$
+        pass_filenames: false
+      - id: ruff-check
+        name: ruff check
+        entry: uv run --frozen ruff check --force-exclude
+        language: system
+        types_or: [python, pyi]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --frozen ruff format --check --force-exclude
+        language: system
+        types_or: [python, pyi, markdown]
+      - id: ty-check
+        name: ty check
+        entry: uv run --frozen ty check --exit-zero-on-warning
+        language: system
+        types_or: [python, pyi]
+        pass_filenames: false
+      - id: pyright
+        name: pyright
+        entry: uv run --frozen pyright
+        language: system
+        types_or: [python, pyi]
+        pass_filenames: false
+      - id: mypy
+        name: mypy
+        entry: uv run --frozen mypy
+        language: system
+        types_or: [python, pyi]
+        pass_filenames: false
+      - id: pyright-verifytypes
+        name: pyright --verifytypes
+        entry: uv run --frozen pyright --verifytypes httpdantic --ignoreexternal
+        language: system
+        types_or: [python, pyi]
+        pass_filenames: false
