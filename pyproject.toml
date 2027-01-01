@@ -26,6 +26,7 @@ dependencies = [
 Repository = "https://github.com/matthewshober/httpdantic"
 Documentation = "https://github.com/matthewshober/httpdantic/tree/main/docs"
 Issues = "https://github.com/matthewshober/httpdantic/issues"
+Changelog = "https://github.com/matthewshober/httpdantic/releases"
 
 [project.optional-dependencies]
 brotli = ["brotli>=1.2.0"]
