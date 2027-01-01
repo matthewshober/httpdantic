@@ -4,7 +4,6 @@
 [![PyPI](https://img.shields.io/pypi/v/httpdantic.svg)](https://pypi.org/project/httpdantic/)
 [![Python versions](https://img.shields.io/pypi/pyversions/httpdantic.svg)](https://pypi.org/project/httpdantic/)
 [![License](https://img.shields.io/github/license/matthewshober/httpdantic.svg)](https://github.com/matthewshober/httpdantic/blob/main/LICENSE)
-[![Pydantic v2](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/pydantic/pydantic/main/docs/badge/v2.json)](https://pydantic.dev)
 
 Typed API clients from [Pydantic](https://docs.pydantic.dev/) models. Write each endpoint once, and call it from sync or async code.
 
