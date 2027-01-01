@@ -126,4 +126,4 @@ Changes reach `main` as squash-merged pull requests. A pull request with one com
 
 ## Releases
 
-[release-please](https://github.com/googleapis/release-please) keeps a release PR open that bumps the version in `pyproject.toml` and `uv.lock` to the next one those commits call for. Merging it tags the release, creates the GitHub release with notes from the commits, and publishes the package to PyPI through trusted publishing ([release.yml](.github/workflows/release.yml)). Don't change the version by hand.
+[release-please](https://github.com/googleapis/release-please) keeps a release PR open that bumps the version in `pyproject.toml` and `uv.lock` to the next one those commits call for. Merging it tags the release, creates the GitHub release with notes from the commits, and publishes the package to PyPI through trusted publishing ([release.yml](.github/workflows/release.yml)). Only `feat`, `fix`, `perf`, `deps` and `revert` commits, or a breaking change of any type, start a release; a README change reaches PyPI with the next one. Don't change the version by hand.
