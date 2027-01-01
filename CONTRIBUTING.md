@@ -122,6 +122,8 @@ Run the live test after changing an example or the docs, which shares the exampl
 
 Commits to `main` follow [Conventional Commits](https://www.conventionalcommits.org/): `feat: add streaming responses`, `fix: release the connection after a retry`, `docs: ...`, `test: ...`, `refactor: ...`, `chore: ...`. Mark a breaking change with `!` (`feat!: rename Endpoint.paginate`). Releases are versioned from these types, so a user-visible change needs `feat` or `fix`; until 1.0, a breaking change bumps the minor version.
 
+Changes reach `main` as squash-merged pull requests. A pull request with one commit keeps that commit's message; with more, the pull request's title becomes the commit's title, so it follows the same format. The [release notes](https://github.com/matthewshober/httpdantic/releases) are built from these messages: each `feat` and `fix` subject becomes an entry, and a `BREAKING CHANGE:` footer is copied in full, so write the footer as upgrade instructions that say what users change (`BREAKING CHANGE: Proxy comes from httpcore2 instead of httpcore.`). To correct a merged commit's entry before it is released, put the replacement message between `BEGIN_COMMIT_OVERRIDE` and `END_COMMIT_OVERRIDE` lines in its pull request's description.
+
 ## Releases
 
 [release-please](https://github.com/googleapis/release-please) keeps a release PR open that bumps the version in `pyproject.toml` and `uv.lock` to the next one those commits call for. Merging it tags the release, creates the GitHub release with notes from the commits, and publishes the package to PyPI through trusted publishing ([release.yml](.github/workflows/release.yml)). Don't change the version by hand.
