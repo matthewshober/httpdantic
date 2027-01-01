@@ -121,3 +121,7 @@ Run the live test after changing an example or the docs, which shares the exampl
 ## Commit messages
 
 Commits to `main` follow [Conventional Commits](https://www.conventionalcommits.org/): `feat: add streaming responses`, `fix: release the connection after a retry`, `docs: ...`, `test: ...`, `refactor: ...`, `chore: ...`. Mark a breaking change with `!` (`feat!: rename Endpoint.paginate`). Releases are versioned from these types, so a user-visible change needs `feat` or `fix`; until 1.0, a breaking change bumps the minor version.
+
+## Releases
+
+[release-please](https://github.com/googleapis/release-please) keeps a release PR open that bumps the version in `pyproject.toml` and `uv.lock` to the next one those commits call for. Merging it tags the release, creates the GitHub release with notes from the commits, and publishes the package to PyPI through trusted publishing ([release.yml](.github/workflows/release.yml)). Don't change the version by hand.

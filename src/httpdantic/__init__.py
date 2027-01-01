@@ -3,6 +3,8 @@ Typed API clients from Pydantic models. The core API is here; auth, retries and 
 `httpdantic.auth`, `httpdantic.retry` and `httpdantic.concurrent`.
 """
 
+from importlib.metadata import version as _version
+
 from httpcore import AsyncConnectionPool, ConnectionPool
 
 from ._api_client import (
@@ -46,6 +48,8 @@ from ._params import Body, Form, Header, Param, Path, Query
 from ._public import publish as _publish
 from ._request import BaseRequest, BodyEncoding, PaginatedRequest, delete, get, patch, post, put
 from ._streaming import AsyncStreamingResponse, StreamingResponse
+
+__version__ = _version("httpdantic")
 
 __all__ = [
     "DEFAULT",

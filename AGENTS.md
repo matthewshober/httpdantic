@@ -13,7 +13,7 @@ httpdantic is an alpha-stage library for typed API clients built from Pydantic r
 - Explore edge cases freely while working, but commit only tests that meet CONTRIBUTING's "Runtime tests": each fails without its change, tests one rule, and sits with that rule's other tests in its topic's file. Add a `parametrize` case or a Hypothesis `@example` before adding a test, and check a rule's sync and async code in one test.
 - Ruff also formats Python code blocks in Markdown files.
 - No `from __future__ import annotations` in `src`: `publish()` moves classes to their public module, where string annotations wouldn't resolve at runtime (`test_public_api.py` checks every export). Quote forward references instead; ruff's `TC004` catches type-checking-only imports used in annotations, which run on import before 3.14.
-- Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:`, `feat!:` for a breaking change; see CONTRIBUTING's "Commit messages"), since releases will be versioned from them.
+- Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:`, `feat!:` for a breaking change; see CONTRIBUTING's "Commit messages"), since release-please versions releases from them (see CONTRIBUTING's "Releases").
 - `.scratch/` is gitignored local scratch space, invisible to the linters and type checkers. Put prototypes and experiments in `.scratch/claude/`. `.scratch/matthew/` is the user's own scratch: read it when asked, but only edit it when asked to.
 
 ## Architecture
