@@ -4,11 +4,11 @@ Typed API clients from [Pydantic](https://docs.pydantic.dev/) models. Write each
 
 Describe each endpoint as a request model, list them on a client, and call them as methods. The same request classes and the same client work with a sync or an async connection pool. Your type checker knows every parameter and return type, and responses are validated into your models.
 
-> **Status:** alpha. Python 3.11+, and the API may change before 1.0. It isn't on PyPI yet, so install it from the repository:
->
-> ```sh
-> pip install "httpdantic @ git+https://github.com/matthewshober/httpdantic"
-> ```
+> **Status:** alpha. Python 3.11+, and the API may change before 1.0.
+
+```sh
+pip install httpdantic
+```
 
 The examples use [DummyJSON](https://dummyjson.com), a free fake REST API, so they run as written.
 
@@ -68,26 +68,26 @@ async def main() -> None:
         page = await shop.list_products(limit=5)  # ProductPage
 ```
 
-There is no URL formatting, parameter building, status check or JSON parsing to write per endpoint, and a misspelled parameter or wrong type is a type error, not a runtime surprise. For a complete client with auth, errors and retries, see [examples/dummyjson.py](examples/dummyjson.py).
+There is no URL formatting, parameter building, status check or JSON parsing to write per endpoint, and a misspelled parameter or wrong type is a type error, not a runtime surprise. For a complete client with auth, errors and retries, see [examples/dummyjson.py](https://github.com/matthewshober/httpdantic/blob/main/examples/dummyjson.py).
 
 ## Features
 
 - One definition for sync and async: the same request models and client work with a `ConnectionPool` or an `AsyncConnectionPool`, and the type checker knows which one you have.
-- Requests are Pydantic models, with FastAPI-style [parameters](docs/parameters.md): path, query, headers, and a JSON or form body.
+- Requests are Pydantic models, with FastAPI-style [parameters](https://github.com/matthewshober/httpdantic/blob/main/docs/parameters.md): path, query, headers, and a JSON or form body.
 - Responses are validated into any type Pydantic supports. `str` and `bytes` give the raw body, and an untyped request gives the raw `Response`.
-- [Client settings](docs/client.md): `base_url`, `headers`, `auth`, `retry`, `timeout` and `follow_redirects` are set on the client and can be overridden per request class or per call.
-- [Redirects](docs/redirects-and-compression.md) followed when you opt in, and compressed responses decoded.
-- [Errors](docs/errors.md) in your API's terms, matched by status, headers or body, and one log line per request.
-- [Auth](docs/auth.md) whose tokens are fetched, reused and refreshed through your own typed login and refresh endpoints.
-- [Timeouts and retries](docs/timeouts-and-retries.md) with backoff or until a rate limit resets, and a guard that keeps a POST that may have been applied from being sent again.
-- [Pagination](docs/pagination.md) defined once per API and shared by its list endpoints.
-- [Streaming](docs/streaming.md) from any endpoint, for downloads and bodies read as they arrive.
-- [Concurrency](docs/concurrency.md) helpers that keep results in order.
-- A [command line](docs/cli.md) built from your client, with one command per endpoint.
-- [Mock connection pools](docs/testing.md) for testing your clients without a server.
+- [Client settings](https://github.com/matthewshober/httpdantic/blob/main/docs/client.md): `base_url`, `headers`, `auth`, `retry`, `timeout` and `follow_redirects` are set on the client and can be overridden per request class or per call.
+- [Redirects](https://github.com/matthewshober/httpdantic/blob/main/docs/redirects-and-compression.md) followed when you opt in, and compressed responses decoded.
+- [Errors](https://github.com/matthewshober/httpdantic/blob/main/docs/errors.md) in your API's terms, matched by status, headers or body, and one log line per request.
+- [Auth](https://github.com/matthewshober/httpdantic/blob/main/docs/auth.md) whose tokens are fetched, reused and refreshed through your own typed login and refresh endpoints.
+- [Timeouts and retries](https://github.com/matthewshober/httpdantic/blob/main/docs/timeouts-and-retries.md) with backoff or until a rate limit resets, and a guard that keeps a POST that may have been applied from being sent again.
+- [Pagination](https://github.com/matthewshober/httpdantic/blob/main/docs/pagination.md) defined once per API and shared by its list endpoints.
+- [Streaming](https://github.com/matthewshober/httpdantic/blob/main/docs/streaming.md) from any endpoint, for downloads and bodies read as they arrive.
+- [Concurrency](https://github.com/matthewshober/httpdantic/blob/main/docs/concurrency.md) helpers that keep results in order.
+- A [command line](https://github.com/matthewshober/httpdantic/blob/main/docs/cli.md) built from your client, with one command per endpoint.
+- [Mock connection pools](https://github.com/matthewshober/httpdantic/blob/main/docs/testing.md) for testing your clients without a server.
 - Fully typed, and tested with mypy, pyright and ty.
 
-The [guides](docs/README.md) cover each feature. Coming from httpx? [This guide](docs/compatibility.md) maps its concepts to httpdantic's.
+The [guides](https://github.com/matthewshober/httpdantic/blob/main/docs/README.md) cover each feature. Coming from httpx? [This guide](https://github.com/matthewshober/httpdantic/blob/main/docs/compatibility.md) maps its concepts to httpdantic's.
 
 ## Stability
 
@@ -95,8 +95,8 @@ Import only from `httpdantic` and its public submodules (`auth`, `retry`, `concu
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](https://github.com/matthewshober/httpdantic/blob/main/CONTRIBUTING.md).
 
 ## License
 
-[Apache-2.0](LICENSE)
+[Apache-2.0](https://github.com/matthewshober/httpdantic/blob/main/LICENSE)
